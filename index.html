@@ -5,17 +5,168 @@ body{font:18px/1.55 system-ui,"Segoe UI",Arial,sans-serif}main{max-width:none;pa
 
 /* Fluid responsive layout */
 html{min-height:100%;overflow-wrap:anywhere}body{min-height:100vh;min-height:100dvh;font-size:clamp(16px,1.1vw + 7px,20px);line-height:1.6}main{width:100%;min-height:100vh;min-height:100dvh}.card{min-height:inherit;display:flex;flex-direction:column;overflow:visible}.hero{padding:clamp(54px,5vw,80px) max(16px,env(safe-area-inset-right)) clamp(26px,4vw,60px) max(16px,env(safe-area-inset-left))}.hero p{max-width:75ch}h1{font-size:clamp(28px,3.5vw,54px);margin:10px 0}h2{font-size:clamp(22px,2vw,30px)}.content,footer{width:100%;max-width:1800px;padding-inline:max(clamp(16px,3vw,56px),env(safe-area-inset-left),env(safe-area-inset-right))}.content{flex:1;padding-block:clamp(22px,3vw,48px)}.features{gap:clamp(12px,1.2vw,24px)}.feature{min-width:0;padding:clamp(16px,1.5vw,28px)}.feature strong{font-size:clamp(18px,1.4vw,25px)}.hero .btn{font-size:clamp(17px,1.2vw,21px);min-height:48px;max-width:100%;text-align:center}.actions{gap:12px}#theme{min-height:44px;top:max(6px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom));align-items:center}summary{min-height:44px;padding-block:8px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e7a92c;outline-offset:3px}html.dark .hero .btn{color:#084ca8}#notice{color:#fff} @media(max-width:850px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.features{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%;flex:auto}.hero p br{display:none}footer{justify-content:center;text-align:center}}@media(prefers-reduced-motion:no-preference){body,.feature{transition:background-color .2s,color .2s}}
-</style></head><body><main><article class="card"><header class="hero"><button id="theme" type="button" aria-label="Chuyển giao diện sáng tối">◐ Sáng/Tối</button><div class="brand">HACHIHI · WINDOWS &amp; WEB</div><h1>📺 hachihi.vn Smart Remote</h1><p><strong>Một máy tính – Điều khiển TV &amp; TV Box từ mọi thiết bị.</strong><br>Chạy trên Windows, điều khiển ngay bằng trình duyệt điện thoại hoặc máy tính trong mạng LAN. Không cần cài app trên điện thoại.</p>
-<div class="actions"><a id="download" class="btn primary disabled" aria-disabled="true">↓ Tải ứng dụng Windows</a>
-<a id="feedback" class="btn disabled" aria-disabled="true">✉ Gửi phản hồi</a></div><small id="notice">Tải phiên bản mới nhất cho Windows từ GitHub Releases.</small></header>
+/* First-time setup guide */
+html{scroll-behavior:smooth}
+.guide{width:100%;max-width:1250px;margin:0 auto 40px;scroll-margin-top:20px}
+.guide-heading{margin:0 0 19px}
+.guide-heading h2{margin:0 0 6px}
+.guide-heading p{margin:0;color:var(--muted)}
+.guide-steps{display:grid;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,26px);min-width:0;box-shadow:0 2px 7px #153c6410}
+.step-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.step-no{display:flex;align-items:center;justify-content:center;flex:0 0 36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;font-size:19px;font-weight:800}
+html.dark .step-no{color:#10213b}
+.step h3,.guide-faq h3{font-size:clamp(19px,1.6vw,24px);line-height:1.35;margin:0}
+.step p{margin:8px 0}
+.step ol,.step ul{padding-left:1.45em;margin:10px 0}
+.step li{margin:6px 0;padding-left:2px}
+.step a{color:var(--blue);font-weight:700}
+.ui-label{display:inline;font-weight:700;color:var(--blue);background:var(--bg);padding:1px 5px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.guide-tip{border-left:3px solid var(--blue);background:var(--bg);border-radius:0 9px 9px 0;padding:10px 13px;font-size:0.94em}
+.methods{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start;margin-top:15px}
+.method{min-width:0;border:1px solid var(--line);padding:15px;border-radius:12px}
+.recommended{border-color:var(--blue)}
+.method h4{color:var(--blue);font-size:clamp(18px,1.4vw,21px);margin:0 0 4px}
+.method-hint,.method-note{font-size:0.92em;color:var(--muted)}
+.ip-help{background:var(--bg);border-radius:10px;padding:12px;font-size:0.94em}
+.ip-help ul{margin:6px 0}
+.ip-example{padding:8px 10px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+.ip-example code{font-size:1em;color:var(--blue);font-weight:700}
+.ip-example small{display:block;font-size:.86em;margin-top:4px}
+.pair-example{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;margin:15px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pair-screen,.pair-input{min-width:0;width:250px;text-align:center;border-radius:11px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.pair-screen{background:#142438;color:#fff;border:4px solid #26394f}
+.pair-screen small{color:#c5d3e4;font-size:12px}
+.pair-screen strong,.pair-input strong{font:800 clamp(19px,4.4vw,30px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.05em}
+.pair-screen span,.pair-input>span:first-child{font-size:14px;font-weight:600;line-height:1.4}
+.pair-input{background:var(--card);border:1px solid var(--line)}
+.pair-input strong{padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--text);max-width:100%}
+.example-ok{background:var(--blue);border-radius:6px;color:#fff;font-size:13px;padding:3px 14px;font-weight:700}
+html.dark .example-ok{color:#10213b}
+.pair-arrow{color:var(--blue);font-size:25px;font-weight:700;flex:none}
+.connected-label{font-weight:700;color:#137444}
+html.dark .connected-label{color:#79e6a4}
+.guide-faq{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:18px;margin-top:18px}
+.guide-faq details{margin:0;border-bottom:1px solid var(--line);font-size:inherit}
+.guide-faq details:last-child{border-bottom:0}
+.guide-faq details p{margin:0 0 12px;color:var(--muted)}
+.guide-faq summary{padding:11px 0}
+.guide-faq h3{margin-bottom:8px}
+.showcase{width:100%;max-width:1250px;padding:22px 0;margin:0 auto;text-align:center}
+.hero .guide-link{background:transparent;color:white;border-color:#ffffffaa}
+html.dark .hero .guide-link{color:white}
+@media(max-width:800px){.methods{grid-template-columns:1fr}}
+@media(max-width:480px){.step-no{flex-basis:32px;height:32px}.pair-example{gap:6px;padding:9px 6px}.pair-screen,.pair-input{padding:9px 4px;flex:1 1 0;width:auto}.pair-screen{border-width:2px}.pair-screen span,.pair-input>span:first-child{font-size:12px}.pair-input strong{padding:4px}.pair-arrow{font-size:18px}.guide{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main><article class="card"><header class="hero"><button id="theme" type="button" aria-label="Chuyển giao diện sáng tối">◐ Sáng/Tối</button><div class="brand">HACHIHI · WINDOWS &amp; WEB</div><h1>📺 hachihi.vn Smart Remote</h1><p><strong>Một máy tính – Điều khiển nhiều TV &amp; TV Box trong mạng nội bộ.</strong><br>Chạy trên Windows, điều khiển ngay bằng trình duyệt điện thoại hoặc máy tính trong mạng LAN. Không cần cài app trên điện thoại.</p>
+<div class="actions"><a id="download" class="btn primary" href="https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe">↓ Tải ứng dụng Windows</a>
+<a id="feedback" class="btn" href="https://forms.gle/ysM5ieKYqiw8rT3E8" target="_blank" rel="noopener noreferrer">✉ Gửi phản hồi</a><a href="#ket-noi" class="btn guide-link">Hướng dẫn kết nối lần đầu</a></div><small id="notice">Tải phiên bản mới nhất cho Windows từ GitHub Releases.</small></header>
 
 
 
 
-<section class="content"><h2>Bạn làm được gì?</h2><div class="features"><div class="feature"><strong>🎮 Điều khiển</strong><span>Remote trên màn hình, mở Box, ứng dụng và kênh yêu thích.</span></div><div class="feature"><strong>📱 Quét QR là dùng</strong><span>Điện thoại không cần cài thêm ứng dụng.</span></div><div class="feature"><strong>🎬 Phát lên TV</strong><span>Gửi video, ảnh, nhạc theo danh sách.</span></div><div class="feature"><strong>⏰ Đặt lịch</strong><span>Tự bật, tắt, mở ứng dụng hoặc link đúng giờ.</span></div><div class="feature"><strong>🔒 Khóa trẻ em</strong><span>Giới hạn giờ xem bằng mã PIN.</span></div><div class="feature"><strong>🎙 Giọng nói</strong><span>Đè giữ để nói (tùy dòng Box).</span></div></div><p style="margin:16px 0 0;color:var(--muted)"><strong>Cách dùng:</strong> Windows → Mạng LAN/Wi-Fi → Trình duyệt điện thoại → TV/Box.</p>
+<section class="content"><section class="guide" id="ket-noi" aria-labelledby="guide-title">
+  <div class="guide-heading">
+    <h2 id="guide-title">Hướng dẫn kết nối lần đầu</h2>
+    <p>Thực hiện trên máy tính Windows trước. Khi TV hoặc Box đã kết nối, bạn có thể dùng điện thoại để điều khiển.</p>
+  </div>
+  <div class="guide-steps">
+    <section class="step">
+      <div class="step-head"><span class="step-no">1</span><h3>Chuẩn bị và chạy ứng dụng</h3></div>
+      <ol>
+        <li>Bật TV hoặc TV Box. Nếu dùng Box qua HDMI, chuyển TV sang đúng nguồn HDMI để nhìn thấy màn hình Box.</li>
+        <li>Kết nối máy tính, TV/Box và điện thoại vào <strong>cùng mạng nội bộ</strong> (Wi-Fi hoặc dây mạng cùng hệ thống).</li>
+        <li><a href="https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe">Tải remoteTV.exe</a>, mở file trên máy tính Windows và chờ giao diện điều khiển xuất hiện.</li>
+      </ol>
+      <p class="guide-tip">Nếu trình duyệt không tự mở, trên chính máy tính chạy app, nhập <code>http://127.0.0.1:8765/</code> vào thanh địa chỉ.</p>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">2</span><h3>Thêm TV hoặc TV Box</h3></div>
+      <p>Mở <span class="ui-label">☰ Menu</span> → <span class="ui-label">Thiết bị / Quét mạng</span>. Chọn một trong hai cách sau:</p>
+      <div class="methods">
+        <section class="method recommended">
+          <h4>A. Tìm tự động</h4>
+          <p class="method-hint">Khuyên dùng nếu chưa biết địa chỉ IP.</p>
+          <ol>
+            <li>Nhấn <span class="ui-label">🔎 Tự tìm TV / Box</span>.</li>
+            <li>Chờ kết quả quét, tìm đúng tên hoặc mẫu TV/Box của bạn.</li>
+            <li>Nhấn <span class="ui-label">➕ Thêm &amp; kết nối</span>.</li>
+            <li>Nếu ứng dụng yêu cầu ghép nối hoặc hiện ô nhập mã, chuyển sang bước 3.</li>
+          </ol>
+          <p class="method-note">Không tìm thấy thiết bị? Dùng cách B bên cạnh hoặc bên dưới.</p>
+        </section>
+        <section class="method">
+          <h4>B. Nhập IP thủ công</h4>
+          <p class="method-hint">Dùng khi quét không tìm thấy thiết bị hoặc bạn đã biết IP.</p>
+          <div class="ip-help">
+            <strong>Cách xem địa chỉ IP trên TV/Box</strong>
+            <p>Dùng remote thật của thiết bị, mở:</p>
+            <ul>
+              <li><strong>Android TV / Google TV / FPT Play Box:</strong> Cài đặt ⚙ → Mạng &amp; Internet → chọn Wi-Fi đang kết nối hoặc Ethernet → xem Địa chỉ IP. Nếu không thấy, thử Cài đặt → Giới thiệu → Trạng thái.</li>
+              <li><strong>Smart TV khác:</strong> Cài đặt → Mạng → Trạng thái mạng hoặc Thông tin kết nối.</li>
+            </ul>
+            <p class="ip-example">Ví dụ IP: <code>192.168.1.39</code><small>Đây chỉ là ví dụ. Hãy ghi lại IP đúng của thiết bị bạn muốn điều khiển. Tên menu có thể khác tùy mẫu máy.</small></p>
+            <p class="method-note">Nếu TV đang dùng FPT Play Box qua HDMI, hãy xem IP trên <strong>chính Box</strong>, không phải IP của TV.</p>
+          </div>
+          <ol>
+            <li>Tại mục <strong>Thêm thiết bị</strong>, nhập IP vừa xem.</li>
+            <li>Nhấn <span class="ui-label">🔍 Nhận dạng từ IP</span>. Kiểm tra loại, hãng và mẫu; nếu chưa nhận diện đúng, chọn thủ công theo thiết bị thực tế.</li>
+            <li>Đặt tên dễ nhớ (ví dụ: TV phòng khách). Giữ giao thức và cổng theo mẫu phù hợp đã chọn.</li>
+            <li>Nhấn <span class="ui-label">🔌 Kết nối thử</span> → <span class="ui-label">💾 Lưu</span> nếu kiểm tra thành công.</li>
+            <li>Trong danh sách thiết bị, tích chọn TV/Box vừa lưu và chuyển sang bước 3.</li>
+          </ol>
+        </section>
+      </div>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">3</span><h3>Ghép nối với TV/Box</h3></div>
+      <p>Áp dụng cho FPT Play Box, Android TV hoặc Google TV có hỗ trợ Android TV Remote v2.</p>
+      <ol>
+        <li>Trong danh sách thiết bị, <strong>chỉ tích chọn một TV/Box</strong> cần ghép nối.</li>
+        <li>Nhấn <span class="ui-label">🔗 Ghép nối</span>. Nếu ứng dụng đã tự hiện ô nhập mã, không cần nhấn lại.</li>
+        <li>Nhìn lên màn hình TV/Box để lấy mã ghép nối gồm <strong>6 ký tự</strong> (số hoặc chữ A–F).</li>
+        <li>Nhập đúng mã vừa hiển thị vào ô trên máy tính rồi nhấn OK trong vòng <strong>30 giây</strong>.</li>
+      </ol>
+      <div class="pair-example">
+        <div class="pair-screen"><span>Màn hình TV/Box</span><strong>12A3B4</strong><small>Mã minh họa</small></div>
+        <span class="pair-arrow" aria-hidden="true">→</span>
+        <div class="pair-input"><span>Ô nhập mã trên máy tính</span><strong>12A3B4</strong><span class="example-ok">OK</span></div>
+      </div>
+      <p class="guide-tip">Mã trên chỉ để minh họa. Dùng mã thực tế đang hiện trên TV. Nếu hết thời gian, nhấn Ghép nối lần nữa để lấy mã mới.</p>
+      <p><strong>Riêng thiết bị không dùng mã PIN:</strong> Ví dụ TCL Legacy tương thích, bạn chỉ cần chọn thiết bị và nhấn <span class="ui-label">🔌 Kết nối</span>. Không phải Smart TV nào cũng hỗ trợ giao thức điều khiển của app.</p>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">4</span><h3>Kiểm tra điều khiển</h3></div>
+      <ol>
+        <li>Khi thành công, thiết bị hiển thị trạng thái <span class="connected-label">● Đã kết nối</span>.</li>
+        <li>Nếu đã ghép nối nhưng chưa kết nối, tích chọn thiết bị và nhấn <span class="ui-label">🔌 Kết nối</span>.</li>
+        <li>Mở <span class="ui-label">Điều khiển</span>, chọn TV/Box và thử tăng/giảm âm lượng hoặc các phím di chuyển.</li>
+      </ol>
+      <p class="guide-tip">Muốn thêm TV/Box khác, lặp lại bước 2–4. Những thiết bị đã lưu sẽ được ứng dụng thử kết nối lại khi mở lần sau, thường không cần ghép nối lại.</p>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">5</span><h3>Dùng điện thoại làm remote</h3></div>
+      <ol>
+        <li>Trên máy tính, mở màn hình <strong>Điều khiển</strong> để thấy mã QR kết nối điện thoại (hoặc mở ☰ Menu → <strong>Kết nối điện thoại (QR)</strong>).</li>
+        <li>Dùng camera điện thoại quét mã QR đó và mở đường dẫn hiện lên. Có thể nhập nguyên đường dẫn hiển thị dưới mã QR vào trình duyệt điện thoại.</li>
+        <li>Chọn TV/Box đã kết nối và điều khiển. Không cần cài thêm app trên điện thoại.</li>
+      </ol>
+      <p class="guide-tip"><strong>Quan trọng:</strong> Điện thoại phải cùng mạng LAN/Wi-Fi. Máy tính phải bật, ứng dụng vẫn chạy và không ở chế độ ngủ. Có thể thu nhỏ ứng dụng, không tắt hẳn.</p>
+    </section>
+  </div>
+  <section class="guide-faq" aria-labelledby="faq-title">
+    <h3 id="faq-title">Không kết nối được? Thử cách sau</h3>
+    <details><summary>Không tìm thấy TV/Box</summary><p>Kiểm tra thiết bị đang bật, kết nối cùng mạng, không dùng Wi-Fi khách. Quét lại hoặc xem IP trực tiếp trên TV/Box rồi nhập thủ công theo cách B.</p></details>
+    <details><summary>Không thấy mã ghép nối trên TV</summary><p>Kiểm tra đã chọn đúng TV/Box, đúng giao thức Android TV Remote v2 và đúng nguồn HDMI nếu dùng Box. Tích chọn duy nhất một thiết bị rồi nhấn Ghép nối lại. Một số Smart TV dùng phương thức khác và không hiện PIN.</p></details>
+    <details><summary>Nhập mã rồi nhưng báo lỗi</summary><p>Mã có thể đã hết hạn hoặc nhập sai. Nhấn Ghép nối để nhận mã mới, nhập đúng trong 30 giây rồi thử lại.</p></details>
+    <details><summary>Điện thoại quét QR nhưng không mở được</summary><p>Kiểm tra điện thoại cùng mạng Wi-Fi/LAN với máy tính, app vẫn chạy. Nếu Windows hỏi quyền mạng cho ứng dụng, cho phép trên mạng riêng (Private) mà bạn tin cậy. Quét lại mã QR trên máy tính.</p></details>
+    <details><summary>App tìm thấy thiết bị nhưng không điều khiển được</summary><p>Phát hiện thiết bị trên mạng không có nghĩa là app đã hỗ trợ điều khiển. Nếu báo chưa có driver hoặc chỉ hỗ trợ Cast, gửi hãng, mẫu, thông tin chẩn đoán cho HACHIHI qua biểu mẫu phản hồi.</p></details>
+  </section>
+</section>
+<h2>Bạn làm được gì?</h2><div class="features"><div class="feature"><strong>🎮 Điều khiển</strong><span>Remote trên màn hình, mở Box, ứng dụng và kênh yêu thích.</span></div><div class="feature"><strong>📱 Quét QR là dùng</strong><span>Điện thoại không cần cài thêm ứng dụng.</span></div><div class="feature"><strong>🎬 Phát lên TV</strong><span>Gửi video, ảnh, nhạc theo danh sách.</span></div><div class="feature"><strong>⏰ Đặt lịch</strong><span>Tự bật, tắt, mở ứng dụng hoặc link đúng giờ (tùy thiết bị).</span></div><div class="feature"><strong>🔒 Khóa trẻ em</strong><span>Giới hạn giờ xem bằng mã PIN.</span></div><div class="feature"><strong>🎙 Giọng nói</strong><span>Đè giữ để nói (tùy dòng Box).</span></div></div><p style="margin:16px 0 0;color:var(--muted)"><strong>Cách hoạt động:</strong> Điện thoại hoặc máy tính → ứng dụng trên Windows → TV/Box (qua mạng LAN).</p>
 
 
-<div style="width:100%; padding:20px; box-sizing:border-box; text-align:center;">
+<div class="showcase">
     <img
         src="https://drive.google.com/thumbnail?id=17Ytqt0nWdTKL7WORkAqhDRxqxx-SjPuq&sz=w1600"
         alt="Giao diện HACHIHI Smart Remote"
@@ -35,7 +186,7 @@ html{min-height:100%;overflow-wrap:anywhere}body{min-height:100vh;min-height:100
 
 
 
-<details><summary>Hướng dẫn sử dụng</summary><p>1. Tải và chạy ứng dụng trên máy tính Windows.<br>2. Kết nối điện thoại và TV/Box cùng mạng LAN/Wi-Fi với máy tính.<br>3. Mở địa chỉ web do ứng dụng Windows cung cấp trên trình duyệt điện thoại.<br>4. Thêm thiết bị, ghép nối nếu cần và bắt đầu điều khiển.<br><strong>Lưu ý:</strong> Máy tính Windows cần duy trì hoạt động để điều khiển và thực hiện lịch đã đặt.</p></details><details><summary>Điều khoản sử dụng</summary><p>Chỉ điều khiển thiết bị được phép sử dụng. Tính năng bật nguồn, đặt lịch, mở link và ứng dụng phụ thuộc thiết bị, firmware và trạng thái kết nối. Máy tính chạy ứng dụng phải hoạt động khi thực hiện lịch.</p></details></section>
+<details><summary>Điều khoản sử dụng</summary><p>Chỉ điều khiển thiết bị được phép sử dụng. Tính năng bật nguồn, đặt lịch, mở link và ứng dụng phụ thuộc thiết bị, firmware và trạng thái kết nối. Máy tính chạy ứng dụng phải hoạt động khi thực hiện lịch.</p></details></section>
 <footer><span>Hỗ trợ kỹ thuật HACHIHI</span><a href="tel:0918001944">☎ 09-1800-1944</a></footer></article></main><script>
 // Liên kết phát hành mới nhất trên GitHub và biểu mẫu phản hồi chính thức.
 const CONFIG={downloadUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe',feedbackUrl:'https://forms.gle/ysM5ieKYqiw8rT3E8'};
