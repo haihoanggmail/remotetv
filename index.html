@@ -60,7 +60,8 @@ html.dark .hero .guide-link{color:white}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><main><article class="card"><header class="hero"><button id="theme" type="button" aria-label="Chuyển giao diện sáng tối">◐ Sáng/Tối</button><div class="brand">HACHIHI · WINDOWS &amp; WEB</div><h1>📺 hachihi.vn Smart Remote</h1><p><strong>Một máy tính – Điều khiển nhiều TV &amp; TV Box trong mạng nội bộ.</strong><br>Chạy trên Windows, điều khiển ngay bằng trình duyệt điện thoại hoặc máy tính trong mạng LAN. Không cần cài app trên điện thoại.</p>
 <div class="actions"><a id="download" class="btn primary" href="https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe">↓ Tải ứng dụng Windows</a>
-<a id="feedback" class="btn" href="https://forms.gle/ysM5ieKYqiw8rT3E8" target="_blank" rel="noopener noreferrer">✉ Gửi phản hồi</a><a href="#ket-noi" class="btn guide-link">Hướng dẫn kết nối lần đầu</a></div><small id="notice">Tải phiên bản mới nhất cho Windows từ GitHub Releases.</small></header>
+<a id="download-apk" class="btn primary" href="https://github.com/haihoanggmail/androidremotetv/releases/latest/download/HachihiRemote.apk">↓ Tải app Android (.apk)</a>
+<a id="feedback" class="btn" href="https://forms.gle/ysM5ieKYqiw8rT3E8" target="_blank" rel="noopener noreferrer">✉ Gửi phản hồi</a><a href="#ket-noi" class="btn guide-link">Hướng dẫn kết nối lần đầu</a><a href="#cai-apk" class="btn guide-link">Hướng dẫn cài .apk</a></div><small id="notice">Tải phiên bản mới nhất cho Windows và Android (.apk) từ GitHub Releases.</small></header>
 
 
 
@@ -177,6 +178,40 @@ html.dark .hero .guide-link{color:white}
     <details><summary>App tìm thấy thiết bị nhưng không điều khiển được</summary><p>Phát hiện thiết bị trên mạng không có nghĩa là app đã hỗ trợ điều khiển. Nếu báo chưa có driver hoặc chỉ hỗ trợ Cast, gửi hãng, mẫu, thông tin chẩn đoán cho HACHIHI qua biểu mẫu phản hồi.</p></details>
   </section>
 </section>
+
+<section class="guide" id="cai-apk" aria-labelledby="apk-guide-title">
+  <div class="guide-heading">
+    <h2 id="apk-guide-title">Hướng dẫn cài file .apk cho Android</h2>
+    <p>Thực hiện khi bạn muốn cài đặt ứng dụng trực tiếp lên điện thoại Android bằng file .apk.</p>
+  </div>
+  <div class="guide-steps">
+    <section class="step">
+      <div class="step-head"><span class="step-no">1</span><h3>Tải file .apk về điện thoại</h3></div>
+      <ol>
+        <li>Nhấn nút <span class="ui-label">↓ Tải app Android (.apk)</span> ở đầu trang (hoặc <a id="apk-inline-link" href="https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.apk">tải trực tiếp tại đây</a>).</li>
+        <li>Nếu trình duyệt hiện cảnh báo <em>"Tệp có thể gây hại"</em> (cảnh báo mặc định với file ngoài CH Play), chọn <span class="ui-label">Vẫn tải xuống</span>.</li>
+      </ol>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">2</span><h3>Cho phép cài đặt từ nguồn không xác định</h3></div>
+      <ol>
+        <li>Chạm vào file <code>.apk</code> vừa tải trong thanh thông báo hoặc mở ứng dụng <span class="ui-label">Quản lý tệp</span> → <span class="ui-label">Tải xuống (Download)</span>.</li>
+        <li>Khi Android hiện thông báo chặn bảo mật, nhấn <span class="ui-label">Cài đặt</span>.</li>
+        <li>Gạt bật <span class="ui-label">Cho phép từ nguồn này</span> rồi quay lại.</li>
+      </ol>
+      <p class="guide-tip">Tùy dòng máy (Samsung, Xiaomi, OPPO...), tên mục có thể nằm trong <strong>Cài đặt → Ứng dụng → Quyền truy cập đặc biệt → Cài đặt ứng dụng không xác định</strong>.</p>
+    </section>
+    <section class="step">
+      <div class="step-head"><span class="step-no">3</span><h3>Hoàn tất cài đặt</h3></div>
+      <ol>
+        <li>Nhấn <span class="ui-label">Cài đặt</span> và chờ quá trình hoàn tất.</li>
+        <li>Nếu Google Play Protect hiện cảnh báo, chọn <span class="ui-label">Chi tiết khác</span> → <span class="ui-label">Vẫn cài đặt</span>.</li>
+        <li>Nhấn <span class="ui-label">Mở</span> để bắt đầu sử dụng (đảm bảo điện thoại kết nối cùng mạng Wi-Fi với TV/Box).</li>
+      </ol>
+    </section>
+  </div>
+</section>
+
 <h2>Bạn làm được gì?</h2><div class="features"><div class="feature"><strong>🎮 Điều khiển</strong><span>Remote trên màn hình, mở Box, ứng dụng và kênh yêu thích.</span></div><div class="feature"><strong>📱 Quét QR là dùng</strong><span>Điện thoại không cần cài thêm ứng dụng.</span></div><div class="feature"><strong>🎬 Phát lên TV</strong><span>Gửi video, ảnh, nhạc theo danh sách.</span></div><div class="feature"><strong>⏰ Đặt lịch</strong><span>Tự bật, tắt, mở ứng dụng hoặc link đúng giờ (tùy thiết bị).</span></div><div class="feature"><strong>🔒 Khóa trẻ em</strong><span>Giới hạn giờ xem bằng mã PIN.</span></div><div class="feature"><strong>🎙 Giọng nói</strong><span>Đè giữ để nói (tùy dòng Box).</span></div></div><p style="margin:16px 0 0;color:var(--muted)"><strong>Cách hoạt động:</strong> Điện thoại hoặc máy tính → ứng dụng trên Windows → TV/Box (qua mạng LAN).</p>
 
 
@@ -204,8 +239,8 @@ html.dark .hero .guide-link{color:white}
 <details><summary>Điều khoản sử dụng</summary><p>Chỉ điều khiển thiết bị được phép sử dụng. Tính năng bật nguồn, đặt lịch, mở link và ứng dụng phụ thuộc thiết bị, firmware và trạng thái kết nối. Máy tính chạy ứng dụng phải hoạt động khi thực hiện lịch.</p></details></section>
 <footer><span>Hỗ trợ kỹ thuật HACHIHI</span><a href="tel:0918001944">☎ 09-1800-1944</a></footer></article></main><script>
 // Liên kết phát hành mới nhất trên GitHub và biểu mẫu phản hồi chính thức.
-const CONFIG={downloadUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe',feedbackUrl:'https://forms.gle/ysM5ieKYqiw8rT3E8'};
-for(const [id,url] of [['download',CONFIG.downloadUrl],['feedback',CONFIG.feedbackUrl]]){if(/^https:\/\//i.test(url)){const a=document.getElementById(id);a.href=url;if(id==='feedback'){a.target='_blank';a.rel='noopener noreferrer'}a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
+const CONFIG={downloadUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe',apkUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.apk',feedbackUrl:'https://forms.gle/ysM5ieKYqiw8rT3E8'};
+for(const [id,url] of [['download',CONFIG.downloadUrl],['download-apk',CONFIG.apkUrl],['apk-inline-link',CONFIG.apkUrl],['feedback',CONFIG.feedbackUrl]]){const a=document.getElementById(id);if(a&&/^https:\/\//i.test(url)){a.href=url;if(id==='feedback'){a.target='_blank';a.rel='noopener noreferrer'}a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
 // Giữ dòng thông báo nguồn tải rõ ràng cho người dùng.
 const root=document.documentElement;try{root.classList.toggle('dark',(localStorage.getItem('hch-remote-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')}catch(e){}document.getElementById('theme').onclick=()=>{root.classList.toggle('dark');try{localStorage.setItem('hch-remote-theme',root.classList.contains('dark')?'dark':'light')}catch(e){}};
 </script></body></html>
