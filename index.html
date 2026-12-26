@@ -189,7 +189,7 @@ html.dark .hero .guide-link{color:white}
       <div class="step-head"><span class="step-no">1</span><h3>Tải file .apk về điện thoại</h3></div>
       <ol>
         <li>Nhấn nút <span class="ui-label">↓ Tải app Android (.apk)</span> ở đầu trang (hoặc 
-		<a id="apk-inline-link" href="https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.apk">
+		<a id="apk-inline-link" href="https://github.com/haihoanggmail/androidremotetv/releases/latest/download/HachihiRemote.apk">
 		tải trực tiếp tại đây</a>).</li>
         <li>Nếu trình duyệt hiện cảnh báo <em>"Tệp có thể gây hại"</em> (cảnh báo mặc định với file ngoài CH Play), chọn <span class="ui-label">Vẫn tải xuống</span>.</li>
       </ol>
@@ -241,7 +241,7 @@ html.dark .hero .guide-link{color:white}
 <details><summary>Điều khoản sử dụng</summary><p>Chỉ điều khiển thiết bị được phép sử dụng. Tính năng bật nguồn, đặt lịch, mở link và ứng dụng phụ thuộc thiết bị, firmware và trạng thái kết nối. Máy tính chạy ứng dụng phải hoạt động khi thực hiện lịch.</p></details></section>
 <footer><span>Hỗ trợ kỹ thuật HACHIHI</span><a href="tel:0918001944">☎ 09-1800-1944</a></footer></article></main><script>
 // Liên kết phát hành mới nhất trên GitHub và biểu mẫu phản hồi chính thức.
-const CONFIG={downloadUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe',apkUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.apk',feedbackUrl:'https://forms.gle/ysM5ieKYqiw8rT3E8'};
+const CONFIG={downloadUrl:'https://github.com/haihoanggmail/remotetv/releases/latest/download/remoteTV.exe',apkUrl:'https://github.com/haihoanggmail/androidremotetv/releases/latest/download/HachihiRemote.apk',feedbackUrl:'https://forms.gle/ysM5ieKYqiw8rT3E8'};
 for(const [id,url] of [['download',CONFIG.downloadUrl],['download-apk',CONFIG.apkUrl],['apk-inline-link',CONFIG.apkUrl],['feedback',CONFIG.feedbackUrl]]){const a=document.getElementById(id);if(a&&/^https:\/\//i.test(url)){a.href=url;if(id==='feedback'){a.target='_blank';a.rel='noopener noreferrer'}a.classList.remove('disabled');a.removeAttribute('aria-disabled')}}
 // Giữ dòng thông báo nguồn tải rõ ràng cho người dùng.
 const root=document.documentElement;try{root.classList.toggle('dark',(localStorage.getItem('hch-remote-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')}catch(e){}document.getElementById('theme').onclick=()=>{root.classList.toggle('dark');try{localStorage.setItem('hch-remote-theme',root.classList.contains('dark')?'dark':'light')}catch(e){}};
